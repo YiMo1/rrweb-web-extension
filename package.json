@@ -1,0 +1,34 @@
+{
+  "name": "rrweb-extension",
+  "type": "module",
+  "version": "0.0.1",
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "lint": "eslint --fix",
+    "prepare": "simple-git-hooks"
+  },
+  "dependencies": {
+    "@rrweb/record": "^2.0.1",
+    "@rrweb/types": "^2.0.1",
+    "@types/chrome": "^0.1.43",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "element-plus": "^2.14.2",
+    "eslint": "^9.39.4",
+    "eslint-config-yimo": "^2.1.4",
+    "lint-staged": "^17.0.7",
+    "simple-git-hooks": "^2.13.1",
+    "type-fest": "^5.7.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vite-plugin-web-extension": "^4.5.1",
+    "vue": "^3.5.38"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged"
+  },
+  "lint-staged": {
+    "*": "eslint --fix"
+  }
+}
