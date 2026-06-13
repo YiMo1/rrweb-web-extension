@@ -17,13 +17,15 @@
     "element-plus": "^2.14.2",
     "eslint": "^9.39.4",
     "eslint-config-yimo": "^2.1.4",
+    "idb": "^8.0.3",
     "lint-staged": "^17.0.7",
     "simple-git-hooks": "^2.13.1",
     "type-fest": "^5.7.0",
     "typescript": "^6.0.3",
     "vite": "^8.0.16",
     "vite-plugin-web-extension": "^4.5.1",
-    "vue": "^3.5.38"
+    "vue": "^3.5.38",
+    "yocto-queue": "^1.2.2"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged"

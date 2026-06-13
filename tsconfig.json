@@ -1,7 +1,9 @@
 {
   "compilerOptions": {
     "types": ["vite/client", "chrome"],
-    "strict": true
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noEmit": true
   },
   "include": ["src/**/*.ts", "src/**/*.vue"]
 }
