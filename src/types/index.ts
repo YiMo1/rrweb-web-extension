@@ -1,4 +1,4 @@
-import type { EXTENSION_NAME, MESSAGE_TYPE } from '../utils'
+import type { CONNECT_NAME, EXTENSION_NAME, MESSAGE_TYPE } from '../utils'
 import type { eventWithTime } from '@rrweb/types'
 
 export interface Session {
@@ -27,3 +27,4 @@ export type MessageAction = {
 }[MessageType]
 export type MessageType = typeof MESSAGE_TYPE[keyof typeof MESSAGE_TYPE]
 export type MessageData = { source: typeof EXTENSION_NAME } & MessageAction
+export type ConnectName = typeof CONNECT_NAME[keyof typeof CONNECT_NAME]

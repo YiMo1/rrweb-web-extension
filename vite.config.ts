@@ -1,4 +1,5 @@
 import vue from '@vitejs/plugin-vue'
+import UnoCSS from 'unocss/vite'
 import { defineConfig, loadEnv } from 'vite'
 import webExtension, { readJsonFile } from 'vite-plugin-web-extension'
 
@@ -9,6 +10,7 @@ export default defineConfig({
   root: 'src',
   plugins: [
     vue(),
+    UnoCSS(),
     webExtension({
       manifest() {
         const rawManifest = readJsonFile('./src/manifest.json')
@@ -18,6 +20,7 @@ export default defineConfig({
       webExtConfig: {
         chromiumBinary: env['webExtConfig.chromiumBinary'],
         target: env['webExtConfig.target'] as any,
+        startUrl: env['webExtConfig.startUrl'],
       },
     }),
   ],
