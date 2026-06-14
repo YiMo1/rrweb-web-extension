@@ -3,7 +3,7 @@
   "manifest_version": 3,
   "action": {
     "default_title": "rrweb extension",
-    "default_popup": "popup/popup.html",
+    "default_popup": "popup/index.html",
     "default_icon": {
       "16": "icon16.png",
       "32": "icon32.png",
@@ -15,6 +15,10 @@
   "background": {
     "service_worker": "background/index.ts",
     "type": "module"
+  },
+  "options_ui": {
+    "page": "options/index.html",
+    "open_in_tab": true
   },
   "content_scripts": [
     {

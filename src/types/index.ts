@@ -5,6 +5,7 @@ export interface Session {
   id: string
   name: string
   tags: string[]
+  note: string
   createTimestamp: number
   modifyTimestamp: number
 };

@@ -16,12 +16,14 @@
     "@types/chrome": "^0.1.43",
     "@vitejs/plugin-vue": "^6.0.7",
     "@vueuse/core": "^14.3.0",
+    "dayjs": "^1.11.21",
     "element-plus": "^2.14.2",
     "eslint": "^9.39.4",
     "eslint-config-yimo": "^2.1.4",
     "idb": "^8.0.3",
     "lint-staged": "^17.0.7",
     "nanoid": "^5.1.11",
+    "rrweb-player": "2.0.0-alpha.20",
     "simple-git-hooks": "^2.13.1",
     "type-fest": "^5.7.0",
     "typescript": "^6.0.3",
@@ -29,6 +31,7 @@
     "vite": "^8.0.16",
     "vite-plugin-web-extension": "^4.5.1",
     "vue": "^3.5.38",
+    "vue-hooks-plus": "^2.4.3",
     "yocto-queue": "^1.2.2"
   },
   "simple-git-hooks": {

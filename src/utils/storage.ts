@@ -28,11 +28,8 @@ const SESSION_STORE_VERSION = 1
 export async function getSessionStore() {
   return openDB<Session>(SESSION_STORE_NAME, SESSION_STORE_VERSION, {
     upgrade(db) {
-      // Create a store of objects
       db.createObjectStore(SESSION_STORE_NAME, {
-        // The 'id' property of the object will be the key.
         keyPath: 'id',
-        // If it isn't explicitly set, create a value by auto incrementing.
         autoIncrement: false,
       })
     },
@@ -91,16 +88,14 @@ export async function deleteSessions(ids: string[]) {
     promises.push(eventTransition.store.delete(id))
     promises.push(sessionTransition.store.delete(id))
   }
-  await Promise.all(promises).then(() => {
-    return Promise.all([eventTransition.done, sessionTransition.done])
-  })
+  await Promise.all([...promises, eventTransition.done, sessionTransition.done])
 }
 
 export async function downloadSessions(ids: string[]) {
   for (const sessionId of ids) {
     const events = await getEvents(sessionId)
     const session = await getSession(sessionId)
-    const blob = new Blob([JSON.stringify({ session, events }, null, 2)], {
+    const blob = new Blob([JSON.stringify({ ...session, events }, null, 2)], {
       type: 'application/json',
     })
 
