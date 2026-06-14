@@ -139,7 +139,7 @@ onUnmounted(() => {
 </template>
 
 <style lang="css" scoped>
-.link >>> .el-link__inner {
+.link :deep(.el-link__inner) {
   display: inline;
   overflow: hidden;
   text-overflow: ellipsis;
