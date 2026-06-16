@@ -16,6 +16,7 @@ interface State {
 }
 
 const props = defineProps<{ tabId: number }>()
+const optionsPageUrl = browser.runtime.getURL('/options.html')
 const port = browser.runtime.connect({ name: CONNECT_NAME.POPUP + props.tabId })
 const startTimestamp = ref(0)
 const status = ref<RecordStatus>('idle')
@@ -128,7 +129,7 @@ onUnmounted(() => {
     </ElButton>
     <ElRow v-if="newSession" class="w-0">
       <ElText>新的录制文件：</ElText>
-      <ElLink class="link w-0 flex-1 max-w-fit" :href="`../options/index.html?session=${newSession.id}`" target="_blank">
+      <ElLink class="link w-0 flex-1 max-w-fit" :href="`${optionsPageUrl}?session=${newSession.id}`" target="_blank">
         {{ newSession.name }}
       </ElLink>
     </elrow>
