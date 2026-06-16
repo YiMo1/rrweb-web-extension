@@ -14,7 +14,7 @@ export default defineConfig({
     content_scripts: [
       {
         matches: ['<all_urls>'],
-        js: ['inject.ts'],
+        js: ['inject.js'],
         world: 'MAIN',
       },
     ],
