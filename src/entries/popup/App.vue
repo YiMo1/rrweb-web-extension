@@ -6,9 +6,9 @@ import { ElButton, ElButtonGroup, ElLink, ElRow, ElSpace, ElText } from 'element
 import { nanoid } from 'nanoid'
 import { computed, onBeforeMount, onUnmounted, ref, watch } from 'vue'
 
-import { addSession, CONNECT_NAME, EXTENSION_NAME, MESSAGE_TYPE, STORAGE_KEY } from '../utils/index.ts'
+import { addSession, CONNECT_NAME, EXTENSION_NAME, MESSAGE_TYPE, STORAGE_KEY } from '~/utils/index.ts'
 
-import type { MessageData, RecordStatus, Session } from '../types/index.ts'
+import type { MessageData, RecordStatus, Session } from '~/types/index.ts'
 
 interface State {
   startTimestamp: number
@@ -16,12 +16,11 @@ interface State {
 }
 
 const props = defineProps<{ tabId: number }>()
-const port = chrome.runtime.connect({ name: CONNECT_NAME.POPUP + props.tabId })
+const port = browser.runtime.connect({ name: CONNECT_NAME.POPUP + props.tabId })
 const startTimestamp = ref(0)
 const status = ref<RecordStatus>('idle')
 const now = useTimestamp()
-const key = `${STORAGE_KEY.RECORD_STATUS}_${props.tabId}`
-const storage = chrome.storage.local
+const key: StorageItemKey = `local:${STORAGE_KEY.RECORD_STATUS}_${props.tabId}`
 const time = computed(() => dayjs(now.value - startTimestamp.value).format('mm:ss'))
 const loading = ref(false)
 const newSession = ref<Session | null>(null)
@@ -38,19 +37,18 @@ function generateSession(): Session {
 }
 
 function openOptionsPage() {
-  chrome.runtime.openOptionsPage()
+  browser.runtime.openOptionsPage()
 }
 
 watch([status, startTimestamp], () => {
-  storage.set({ [key]: { startTimestamp: startTimestamp.value, status: status.value } })
+  storage.setItem(key, { startTimestamp: startTimestamp.value, status: status.value })
 })
 
 onBeforeMount(async () => {
-  const res = await storage.get(key)
-  if (!Object.hasOwn(res, key)) return
-  const state = res[key] as Partial<State>
-  startTimestamp.value = state.startTimestamp ?? startTimestamp.value
-  status.value = state.status ?? status.value
+  const res = await storage.getItem<State>(key)
+  if (!res) return
+  startTimestamp.value = res.startTimestamp ?? startTimestamp.value
+  status.value = res.status ?? status.value
 })
 
 onBeforeMount(() => {
@@ -79,8 +77,7 @@ onBeforeMount(() => {
 })
 
 onUnmounted(() => {
-  port.disconnect()
-  storage.set({ [key]: { startTimestamp: startTimestamp.value, status: status.value } })
+  storage.setItem(key, { startTimestamp: startTimestamp.value, status: status.value })
 })
 </script>
 

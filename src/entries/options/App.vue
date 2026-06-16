@@ -24,11 +24,11 @@ import { Player } from 'rrweb-player'
 import { nextTick, onBeforeMount, ref, shallowRef, useTemplateRef } from 'vue'
 import { useLockFn } from 'vue-hooks-plus'
 
-import { addSession, deleteSessions, downloadSessions, getAllSessions, getEvents, updateSession } from '../utils/index.ts'
+import { addSession, deleteSessions, downloadSessions, getAllSessions, getEvents, updateSession } from '~/utils/index.ts'
 
-import type { Session } from '../types/index.ts'
 import type { eventWithTime } from '@rrweb/types'
 import type { FormRules } from 'element-plus'
+import type { Session } from '~/types/index.ts'
 
 const rootRef = useTemplateRef('root')
 const formRef = useTemplateRef('form')

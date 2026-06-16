@@ -4,10 +4,12 @@
   "version": "0.1.0",
   "packageManager": "pnpm@10.14.0",
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
     "lint": "eslint --fix",
     "type:check": "tsc",
+    "postinstall": "wxt prepare",
     "prepare": "simple-git-hooks"
   },
   "dependencies": {
@@ -30,9 +32,9 @@
     "typescript": "^6.0.3",
     "unocss": "^66.7.2",
     "vite": "^8.0.16",
-    "vite-plugin-web-extension": "^4.5.1",
     "vue": "^3.5.38",
     "vue-hooks-plus": "^2.4.3",
+    "wxt": "^0.20.26",
     "yocto-queue": "^1.2.2"
   },
   "simple-git-hooks": {

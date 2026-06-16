@@ -5,6 +5,6 @@ import 'virtual:uno.css'
 
 import App from './App.vue'
 
-chrome.tabs
+browser.tabs
   .query({ active: true, currentWindow: true })
   .then(([tab]) => createApp(App, { tabId: tab.id }).mount('#app'))
