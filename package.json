@@ -16,7 +16,6 @@
     "@element-plus/icons-vue": "^2.3.2",
     "@rrweb/record": "^2.0.1",
     "@rrweb/types": "^2.0.1",
-    "@types/chrome": "^0.1.43",
     "@vitejs/plugin-vue": "^6.0.7",
     "@vueuse/core": "^14.3.0",
     "dayjs": "^1.11.21",
