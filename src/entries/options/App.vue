@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Delete, Download, Edit, VideoPlay, WarningFilled } from '@element-plus/icons-vue'
+import { Delete, Download, Edit, Switch, VideoPlay, WarningFilled } from '@element-plus/icons-vue'
 import { useFileDialog, useUrlSearchParams } from '@vueuse/core'
 import dayjs from 'dayjs'
 import {
@@ -24,7 +24,7 @@ import { Player } from 'rrweb-player'
 import { nextTick, onBeforeMount, ref, shallowRef, useTemplateRef } from 'vue'
 import { useLockFn } from 'vue-hooks-plus'
 
-import { addSession, deleteSessions, downloadSessions, getAllSessions, getEvents, updateSession } from '~/utils/index.ts'
+import { addSession, deleteSessions, downloadSessions, getAllSessions, getEvents, transformToPlaywrightCode, updateSession } from '~/utils/index.ts'
 
 import type { eventWithTime } from '@rrweb/types'
 import type { FormRules } from 'element-plus'
@@ -112,6 +112,15 @@ onBeforeMount(async () => {
     document.querySelectorAll('.el-table__row')[index].scrollIntoView({ behavior: 'smooth' })
   }
 })
+
+const transformDialogVisible = ref(false)
+const code = ref('')
+
+async function opentransformDialog(id: string) {
+  transformDialogVisible.value = true
+  const events = await getEvents(id)
+  code.value = transformToPlaywrightCode(events)
+}
 </script>
 
 <template>
@@ -195,7 +204,7 @@ onBeforeMount(async () => {
         :formatter="(row) => dayjs(row.createTimestamp).format('YYYY-MM-DD HH:mm:ss')"
       />
       <!-- @vue-generic {Session} -->
-      <ElTableColumn align="center" label="操作" fixed="right" :width="220">
+      <ElTableColumn align="center" label="操作" fixed="right" :width="260">
         <template #default="{ row }">
           <ElButtonGroup type="primary">
             <ElButton :icon="VideoPlay" @click="() => play(row.id)" />
@@ -207,6 +216,7 @@ onBeforeMount(async () => {
                 form = { id: row.id, name: row.name, tags: [...row.tags], note: row.note }
               }"
             />
+            <ElButton :icon="Switch" @click="() => opentransformDialog(row.id)" />
             <ElPopconfirm
               confirm-button-text="是"
               cancel-button-text="否"
@@ -271,5 +281,14 @@ onBeforeMount(async () => {
         取消
       </ElButton>
     </template>
+  </ElDialog>
+  <ElDialog
+    v-model="transformDialogVisible"
+    title="转化至 Playright 代码"
+    class="w-[90vw] h-[90vh] my-[5vh] flex flex-col"
+    body-class="flex-1 overflow-auto"
+    :close-on-click-modal="false"
+  >
+    <pre>{{ code }}</pre>
   </ElDialog>
 </template>
