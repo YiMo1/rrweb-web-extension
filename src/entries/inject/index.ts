@@ -17,15 +17,16 @@ function main() {
       recordCanvas: true,
       sampling: {
         canvas: 10,
-        input: 'last',
-        mousemove: 10,
+        mousemove: 20,
         mouseInteraction: {
           Focus: false,
           Blur: false,
           TouchStart: false,
           TouchEnd: false,
+          TouchCancel: false,
         },
       },
+      userTriggeredOnInput: true,
     })
     postMessage({ source: EXTENSION_NAME, type: MESSAGE_TYPE.RECORD_STARTED, payload: null })
   }
